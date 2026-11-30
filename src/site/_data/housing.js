@@ -365,6 +365,8 @@ const shelterFilterOptions = (shelters) => {
     ...new Set(shelters.map((s) => s.genderRestriction).filter((g) => g))];
   const groupSizes = [...new Set(
     shelters.map((s) => s.groupSizes).flat().filter((p) => p))];
+  const referrers = [...new Set(
+    shelters.map((s) => s.referrers.map((r) => r.name)).flat().filter((p) => p))];
 
   const filterVals = [];
   filterVals.push(new FilterSection('City', 'city',
@@ -378,6 +380,9 @@ const shelterFilterOptions = (shelters) => {
 
   filterVals.push(new FilterSection('Group Size', 'groupSize',
     groupSizes.map((x) => new FilterCheckbox(x))));
+
+  filterVals.push(new FilterSection('Referred By', 'referredBy',
+    [...referrers.map((x) => new FilterCheckbox(x)), new FilterCheckbox('none', 'No Referral Required')]));
 
   return filterVals;
 };

@@ -23,6 +23,8 @@ const SORT_RANKING = new Map([
   ['Youth', 5],
   ['Developmentally Disabled', 6],
   ['Physically Disabled', 7],
+  // Referrers
+  ['none', -1]
 ]);
 
 module.exports = function(eleventyConfig) {
@@ -314,6 +316,7 @@ module.exports = function(eleventyConfig) {
       'excludeReferrals',
       'genderRestriction',
       'groupSize',
+      'referredBy',
     ];
     let count = 0;
     for (const key in query) {
@@ -950,6 +953,22 @@ module.exports = function(eleventyConfig) {
       shelterListCopy = shelterListCopy.filter((shelter) => {
         for (const groupSize of groupSizes) {
           if (shelter.groupSizes.includes(groupSize)) {
+            return true;
+          }
+        }
+      });
+    }
+
+    if (query.referredBy) {
+      console.log('running referral filter')
+      const referrers = query.referredBy.split(', ');
+      shelterListCopy = shelterListCopy.filter((shelter) => {
+        if (shelter.referrers.length == 0 && referrers.includes('none')) {
+          return true;
+        }
+        const referrerNames = shelter.referrers.map((r) => r.name);
+        for (const referrer of referrers) {
+          if (referrerNames.includes(referrer)) {
             return true;
           }
         }
