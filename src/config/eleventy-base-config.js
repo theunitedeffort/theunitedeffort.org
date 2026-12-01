@@ -71,7 +71,7 @@ module.exports = function(eleventyConfig) {
         str = str.replace(match[0], imageTag);
       }
     }
-    videoRegex = /{{video ([a-z0-9\-./]+) (\d*) ([a-z0-9\-./]+)}}/g;
+    const videoRegex = /{{video ([a-z0-9\-./]+) (\d*) ([a-z0-9\-./]+)}}/g;
     for (const match of str.matchAll(videoRegex)) {
       const videoTag = (
         `<video width="${match[2]}" src="${match[1]}" ` +
