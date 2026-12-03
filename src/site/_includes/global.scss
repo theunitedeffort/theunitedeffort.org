@@ -398,7 +398,7 @@ $scrollbar-track-color: var(--color-gray-800);
 }
 
 div.gb-progress-widget {
-  height: 4.15909em;  // Sized for Givebutter progress bar widget only
+  min-height: 91.5px;  // Sized for Givebutter progress bar widget only
 }
 
 iframe.url_preview {
