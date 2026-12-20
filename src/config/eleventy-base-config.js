@@ -27,18 +27,18 @@ mdLib.renderer.rules.fence = (tokens, idx, options, env, self) => {
   const lang = token.info.trim(); // The language tag after ```
 
   if (lang === "mermaid") {
+    const frontmatter = `---
+config:
+  theme: 'default'
+  look: 'classic'
+  flowchart:
+    nodeSpacing: 50
+    rankSpacing: 35
+    wrappingWidth: 250
+    minNodeWidth: 50
+---`
     const state = {
-      code: token.content,
-      mermaid: {
-        theme: 'default',
-        look: 'classic',
-        flowchart: {
-          nodeSpacing: 50,
-          rankSpacing: 35,
-          wrappingWidth: 250,
-          minNodeWidth: 50,
-        }
-      }
+      code: `${frontmatter}\n${token.content}`,
     };
     const json = JSON.stringify(state);
     const data = Buffer.from(json, 'utf8');
