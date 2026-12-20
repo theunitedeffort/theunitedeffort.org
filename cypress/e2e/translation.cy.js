@@ -1,6 +1,9 @@
 describe('Client-side Translation', () => {
   beforeEach(() => {
     cy.visit('/');
+    // Wait for the translation lib to load
+    cy.findByRole('link', {name: 'English'}).focus();
+    cy.window().should('have.property', '__GT');
   });
   it('defaults to English', () => {
     cy.findByText('Our Mission').should('exist');
