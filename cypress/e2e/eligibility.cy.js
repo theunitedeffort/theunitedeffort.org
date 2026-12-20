@@ -582,6 +582,9 @@ function e2eTest(lang) {
 describe('Eligibility Assessment Tool', () => {
   beforeEach(() => {
     cy.visit('/benefits-eligibility/');
+    // Wait for the translation lib to load
+    cy.findByRole('link', {name: 'English'}).focus();
+    cy.window().should('have.property', '__GT');
   });
 
   const languages = ['en', 'es'];
