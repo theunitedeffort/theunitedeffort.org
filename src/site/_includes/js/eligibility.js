@@ -14,18 +14,18 @@ const cnst = {
     // https://stgenssa.sccgov.org/debs/program_handbooks/charts/assets/2CalFresh/CFMonthAllIncomeElig.htm
     // Section 2.1 "CalFresh Program Monthly Allotment and Income Eligibility
     //   Standards Charts"
-    // Effective through 9/30/26
+    // Effective through 9/30/27
     FED_POVERTY_LEVEL: [ // USD per month
-      1305,
-      1763,
-      2221,
-      2680,
-      3138,
-      3596,
-      4055,
-      4513,
+      1330,
+      1804,
+      2277,
+      2750,
+      3224,
+      3697,
+      4170,
+      4644,
     ],
-    FED_POVERTY_LEVEL_ADDL_PERSON: 459, // USD per month per person
+    FED_POVERTY_LEVEL_ADDL_PERSON: 474, // USD per month per person
     // https://stgenssa.sccgov.org/debs/program_handbooks/calfresh/assets/CalFresh/CEHouseholds/MCE.htm
     // "Modified Categorical Eligibility (MCE)"
     GROSS_INCOME_LIMIT_MCE_FACTOR: 2.0, // Times federal poverty limit
