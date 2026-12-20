@@ -23,11 +23,14 @@ jobs:
       - name: Cypress run
         uses: cypress-io/github-action@v6
         with:
-          start: npm run start
+          start: npm run start > server.log 2>&1
           wait-on: 'http://localhost:8888'
           wait-on-timeout: 120
           record: true
           browser: chrome
+      - name: Server logs on failure
+        if: failure()
+        run: cat server.log
       - name: Upload screenshots
         uses: actions/upload-artifact@v4
         # add the line below to store screenshots only on failures
