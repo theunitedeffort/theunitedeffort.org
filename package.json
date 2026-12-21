@@ -29,9 +29,9 @@
     "sass": "^2.2.0"
   },
   "devDependencies": {
-    "@babel/cli": "^8.1.8",
-    "@babel/core": "^8.1.9",
-    "@babel/preset-env": "^8.1.5",
+    "@babel/cli": "^7.29.20",
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20",
     "@stryker-mutator/core": "^10.2.0",
     "@stryker-mutator/jest-runner": "^10.2.0",
     "@testing-library/cypress": "^10.1.3",
