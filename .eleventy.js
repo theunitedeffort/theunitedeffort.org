@@ -1,4 +1,5 @@
 const sass = require("sass");
+const { pathToFileURL } = require("node:url");
 const { EleventyServerlessBundlerPlugin } = require("@11ty/eleventy");
 // This requirement is somehow not propagated from affordable-housing.11tydata.js
 // so include it here to be sure it makes it into the serverless bundle.
@@ -41,13 +42,12 @@ module.exports = function(eleventyConfig) {
     compile: function(contents, includePath) {
       let includePaths = [this.config.dir.includes];
       return () => {
-        let ret = sass.renderSync({
-          file: includePath,
-          includePaths,
-          data: contents,
-          outputStyle: "compressed"
+        const ret = sass.compileString(contents, {
+          url: pathToFileURL(includePath),
+          loadPaths: includePaths,
+          style: "compressed",
         });
-        return ret.css.toString("utf8");
+        return ret.css;
       }
     }
   });
