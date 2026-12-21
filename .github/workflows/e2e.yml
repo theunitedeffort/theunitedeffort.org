@@ -19,13 +19,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # Install NPM dependencies, cache them correctly
+      - name: Start server
+        run: npm run start &
       # and run all Cypress tests
       - name: Cypress run
         uses: cypress-io/github-action@v6
-        env:
-          DEBUG: cypress:*,wait-on
         with:
-          start: npm run start
           wait-on: 'http://localhost:8888'
           wait-on-timeout: 120
           record: true
