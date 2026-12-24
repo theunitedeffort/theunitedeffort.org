@@ -536,6 +536,8 @@ function e2eTest(lang) {
   inputMoney(lang, true);
   cy.get('@page').findByLabelText(strs.noAssets[lang]).as('noAssets').click();
   cy.get('@page').should('include.text', '$0');
+  // Ensure the targeted button gets in the viewport so that it is translated.
+  cy.scrollTo('top', {duration: 500});
   cy.get('@page')
     .findAllByRole('button', {name: strs.enterAsset[lang]}).each(($el, idx, $list) => {
       cy.wrap($el).should('have.attr', 'aria-disabled');
