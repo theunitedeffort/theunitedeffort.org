@@ -239,9 +239,9 @@ const cnst = {
   },
   ssiCapi: {
     // https://www.ssa.gov/oact/cola/sga.html
-    // Effective through 12/31/26
-    SGA_NON_BLIND: 1690, // USD per month
-    SGA_BLIND: 2830, // USD per month
+    // Effective through 12/31/27
+    SGA_NON_BLIND: 1770, // USD per month
+    SGA_BLIND: 2950, // USD per month
     // https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2024/I-61-24.pdf?ver=2024-12-02-135401-467
     // https://www.ssa.gov/pubs/EN-05-11125.pdf
     // Note these max benefit amounts include the California state supplement.
