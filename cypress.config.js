@@ -2,6 +2,7 @@ const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
   projectId: "yfze3r",
+  defaultBrowser: "chrome",
   e2e: {
     baseUrl: 'http://localhost:8888',
     setupNodeEvents(on, config) {

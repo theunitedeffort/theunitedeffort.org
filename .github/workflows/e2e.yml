@@ -15,7 +15,7 @@ env:
 
 jobs:
   chrome-browser-tests:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       # Install NPM dependencies, cache them correctly
@@ -42,7 +42,7 @@ jobs:
           path: cypress/videos
 
   firefox-browser-tests:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       # Install NPM dependencies, cache them correctly
@@ -69,7 +69,7 @@ jobs:
           path: cypress/videos
 
   edge-browser-tests:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       # Install NPM dependencies, cache them correctly
