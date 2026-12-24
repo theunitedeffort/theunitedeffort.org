@@ -536,6 +536,8 @@ function e2eTest(lang) {
   inputMoney(lang, true);
   cy.get('@page').findByLabelText(strs.noAssets[lang]).as('noAssets').click();
   cy.get('@page').should('include.text', '$0');
+  // Ensure the targeted button gets in the viewport so that it is translated.
+  cy.scrollTo('top', {duration: 500});
   cy.get('@page')
     .findAllByRole('button', {name: strs.enterAsset[lang]}).each(($el, idx, $list) => {
       cy.wrap($el).should('have.attr', 'aria-disabled');
@@ -582,6 +584,9 @@ function e2eTest(lang) {
 describe('Eligibility Assessment Tool', () => {
   beforeEach(() => {
     cy.visit('/benefits-eligibility/');
+    // Wait for the translation lib to load
+    cy.findByRole('link', {name: 'English'}).focus();
+    cy.window().should('have.property', '__GT');
   });
 
   const languages = ['en', 'es'];
