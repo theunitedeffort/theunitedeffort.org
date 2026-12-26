@@ -504,6 +504,30 @@ describe('Program eligibility', () => {
     });
   }
 
+  function testDischargeStatus(setupFn, resultFn, testCases) {
+    describe.each(testCases)('Discharge status "$dischargeStatus"', (
+      {dischargeStatus, expectedFlag, expectedEligible}) => {
+      beforeEach(() => {
+        setupFn(input);
+      });
+
+      test(`Eligibility result is ${expectedEligible}`, () => {
+        input.dischargeStatus = dischargeStatus;
+        expect(resultFn(input).eligible).toBe(expectedEligible);
+      });
+
+      test(`Complex discharge flag ${expectedFlag ? 'is' : 'is not'} present`, () => {
+        input.dischargeStatus = dischargeStatus;
+        const result = resultFn(input);
+        if (expectedFlag) {
+          expect(result.flags).toContain(elig.FlagCodes.COMPLEX_DISCHARGE);
+        } else {
+          expect(result.flags).not.toContain(elig.FlagCodes.COMPLEX_DISCHARGE);
+        }
+      });
+    });
+  }
+
   beforeEach(() => {
     input = {
       age: null,
@@ -542,6 +566,7 @@ describe('Program eligibility', () => {
         veterans: [[]],
         workersComp: [[]],
         childSupport: [[]],
+        guaranteed: [[]],
         retirement: [[]],
         other: [[]],
       },
@@ -595,6 +620,8 @@ describe('Program eligibility', () => {
       existingVtaParatransitHousehold: false,
       existingRtcClipperMe: false,
       existingRtcClipperHousehold: false,
+      existingBiaGaMe: false,
+      existingBiaGaHousehold: false,
     };
     Object.preventExtensions(input);
   });
@@ -707,6 +734,19 @@ describe('Program eligibility', () => {
         .isEligibleIf('income.selfEmployed').isAtMost(testIncome);
     });
 
+    test('Eligible with any guaranteed income due to full exemption', () => {
+      // Raise gross income above the income limit value
+      const testIncome = expectedIncomeLimit + 1;
+      input.income.valid = true;
+      // Not eligible if all income is from wages
+      input.income.wages = [[testIncome]];
+      expect(elig.calfreshResult(input).eligible).not.toBe(true);
+      // Eligible when all income is from guaranteed income
+      input.income.wages = [[0]];
+      input.income.guaranteed = [[testIncome]];
+      expect(elig.calfreshResult(input).eligible).toBe(true);
+    });
+
     test('Unknown result for invalid income with no categorical eligibility', () => {
       input.income.valid = true;
       check(elig.calfreshResult, input).isUnknownIf('income.valid').is(false);
@@ -804,6 +844,14 @@ describe('Program eligibility', () => {
         input.householdSize = 1;
         input.ssiIncome = [500, 300];
         expect(elig.calworksAdjustedIncome(input)).toBe(200);
+      });
+
+      test('Disregards guaranteed income payments', () => {
+        input.income.valid = true;
+        input.householdSize = 1;
+        input.income.disability = [[300]];
+        input.income.guaranteed = [[500]];
+        expect(elig.calworksAdjustedIncome(input)).toBe(300);
       });
 
       test('Returns NaN if income data is not valid', () => {
@@ -1018,6 +1066,8 @@ describe('Program eligibility', () => {
       check(elig.careResult, input).isEligibleIf('existingCalworksHousehold').is(true);
       check(elig.careResult, input).isEligibleIf('existingSchipMe').is(true);
       check(elig.careResult, input).isEligibleIf('existingSchipHousehold').is(true);
+      check(elig.careResult, input).isEligibleIf('existingBiaGaMe').is(true);
+      check(elig.careResult, input).isEligibleIf('existingBiaGaHousehold').is(true);
 
       check(elig.careResult, input).isEligibleIf(wicMadeEligible);
       check(elig.careResult, input).isEligibleIf(calfreshMadeEligible);
@@ -1194,9 +1244,9 @@ describe('Program eligibility', () => {
     // Test ensures the calculation was done correctly by checking against the
     // values given by the HUD income limit calculator.
     test('Extended income limit is computed correctly', () => {
-      // https://www.huduser.gov/portal/datasets/il/il2025/2025IlCalc.odn?inputname=Santa+Clara+County&area_id=METRO41940M41940&fips=0608599999&type=county&year=2025&yy=25&stname=California&stusps=CA&statefp=06&ACS_Survey=&State_Count=&areaname=San+Jose-Sunnyvale-Santa+Clara%2C+CA+HUD+Metro+FMR+Area&incpath=&level=50
-      const expectedAnnualLimitNinePpl = 140650;
-      const expectedAnnualLimitTwentyFivePpl = 269250;
+      // https://www.huduser.gov/datasets/il/il2026/very-low-income?year=2026&reporttype=county&states=6&counties=0608599999
+      const expectedAnnualLimitNinePpl = 143850;
+      const expectedAnnualLimitTwentyFivePpl = 275400;
 
       input.income.valid = true;
       input.age = elig.cnst.housingChoice.MIN_ELIGIBLE_AGE;
@@ -1324,6 +1374,10 @@ describe('Program eligibility', () => {
         .isEligibleIf('existingPhaMe').is(true);
       check(elig.lifelineResult, input)
         .isEligibleIf('existingPhaHousehold').is(true);
+      check(elig.lifelineResult, input)
+        .isEligibleIf('existingBiaGaMe').is(true);
+      check(elig.lifelineResult, input)
+        .isEligibleIf('existingBiaGaHousehold').is(true);
 
       check(elig.lifelineResult, input).isEligibleIf(liheapMadeEligible);
       check(elig.lifelineResult, input).isEligibleIf(ssiMadeEligible);
@@ -1718,19 +1772,32 @@ describe('Program eligibility', () => {
         .isEligibleIf('militaryDisabled').is(true);
     });
 
-    test('Requires discharge that is not other-than-honorable, bad conduct, or dishonorable', () => {
+    test('Requires discharge that is not dishonorable', () => {
       input.veteran = true;
       input.dischargeStatus = 'honorable';
       input.dutyPeriods = [{type: 'active-duty'}];
       input.militaryDisabled = true;
       input.disabled = true;
       check(elig.vaDisabilityResult, input)
-        .isNotEligibleIf('dischargeStatus').is('oth');
-      check(elig.vaDisabilityResult, input)
         .isNotEligibleIf('dischargeStatus').is('dishonorable');
-      check(elig.vaDisabilityResult, input)
-        .isNotEligibleIf('dischargeStatus').is('bad-conduct');
     });
+
+    testDischargeStatus(
+      (input) => {
+        input.veteran = true;
+        input.disabled = true;
+        input.militaryDisabled = true;
+        input.dutyPeriods = [{type: 'active-duty'}];
+      },
+      elig.vaDisabilityResult,
+      [
+        {dischargeStatus: 'honorable', expectedFlag: false, expectedEligible: true},
+        {dischargeStatus: 'general', expectedFlag: false, expectedEligible: true},
+        {dischargeStatus: 'oth', expectedFlag: true, expectedEligible: true},
+        {dischargeStatus: 'bad-conduct', expectedFlag: true, expectedEligible: true},
+        {dischargeStatus: 'dishonorable', expectedFlag: false, expectedEligible: false},
+      ],
+    );
   });
 
   describe('VA Pension Program', () => {
@@ -1799,6 +1866,29 @@ describe('Program eligibility', () => {
         ];
         expect(elig.vaPensionCountableIncome(input)).toBe(300);
       });
+
+      testDischargeStatus(
+        (input) => {
+          input.veteran = true;
+          input.disabled = true;
+          input.militaryDisabled = true;
+          input.dutyPeriods = [{
+            type: 'active-duty',
+            start: new Date('1955-11-01T00:00'),
+            end: new Date('1956-11-01T00:00'),
+          }];
+          input.income.valid = true;
+          input.assets.valid = true;
+        },
+        elig.vaPensionResult,
+        [
+          {dischargeStatus: 'honorable', expectedFlag: false, expectedEligible: true},
+          {dischargeStatus: 'general', expectedFlag: false, expectedEligible: true},
+          {dischargeStatus: 'oth', expectedFlag: true, expectedEligible: true},
+          {dischargeStatus: 'bad-conduct', expectedFlag: true, expectedEligible: true},
+          {dischargeStatus: 'dishonorable', expectedFlag: false, expectedEligible: false},
+        ],
+      );
     });
 
     describe('Net worth', () => {
@@ -1848,7 +1938,7 @@ describe('Program eligibility', () => {
       check(elig.vaPensionResult, input).isEligibleIf('veteran').is(true);
     });
 
-    test('Requires discharge that is not other-than-honorable, bad conduct, or dishonorable', () => {
+    test('Requires discharge that is not dishonorable', () => {
       input.income.valid = true;
       input.assets.valid = true;
       input.veteran = true;
@@ -1856,11 +1946,7 @@ describe('Program eligibility', () => {
       input.dutyPeriods = [validDutyPeriod];
       input.dischargeStatus = 'honorable';
       check(elig.vaPensionResult, input)
-        .isNotEligibleIf('dischargeStatus').is('oth');
-      check(elig.vaPensionResult, input)
         .isNotEligibleIf('dischargeStatus').is('dishonorable');
-      check(elig.vaPensionResult, input)
-        .isNotEligibleIf('dischargeStatus').is('bad-conduct');
     });
 
     test('Requires adjusted income to be at or below the limit', () => {
@@ -1942,6 +2028,16 @@ describe('Program eligibility', () => {
       }];
       check(elig.vaPensionResult, input).isEligibleIf('dutyPeriods').is([{
         type: 'active-duty',
+        start: input.dutyPeriods[0].start,
+        end: input.dutyPeriods[0].end,
+      }]);
+      check(elig.vaPensionResult, input).isEligibleIf('dutyPeriods').is([{
+        type: 'active-training',
+        start: input.dutyPeriods[0].start,
+        end: input.dutyPeriods[0].end,
+      }]);
+      check(elig.vaPensionResult, input).isEligibleIf('dutyPeriods').is([{
+        type: 'inactive-training',
         start: input.dutyPeriods[0].start,
         end: input.dutyPeriods[0].end,
       }]);
@@ -2197,9 +2293,9 @@ describe('Program eligibility', () => {
     // Test ensures the calculation was done correctly by checking against the
     // values given by the HUD income limit calculator.
     test('Extended income limit is computed correctly', () => {
-      // https://www.huduser.gov/portal/datasets/il/il2025/2025ILCalc3080.odn?inputname=Santa+Clara+County&area_id=METRO41940M41940&fips=0608599999&type=county&year=2025&yy=25&stname=California&stusps=CA&statefp=06&ACS_Survey=&State_Count=&areaname=%24passname%24&incpath=&level=80
-      const expectedAnnualLimitNinePpl = 223400;
-      const expectedAnnualLimitTwentyFivePpl = 427600;
+      // https://www.huduser.gov/datasets/il/il2026/low-income?year=2026&reporttype=county&states=6&counties=0608599999
+      const expectedAnnualLimitNinePpl = 227400;
+      const expectedAnnualLimitTwentyFivePpl = 435250;
 
       input.income.valid = true;
       input.unhousedRisk = true;

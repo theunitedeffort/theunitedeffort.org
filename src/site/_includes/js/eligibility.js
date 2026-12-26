@@ -14,18 +14,18 @@ const cnst = {
     // https://stgenssa.sccgov.org/debs/program_handbooks/charts/assets/2CalFresh/CFMonthAllIncomeElig.htm
     // Section 2.1 "CalFresh Program Monthly Allotment and Income Eligibility
     //   Standards Charts"
-    // Effective through 9/30/26
+    // Effective through 9/30/27
     FED_POVERTY_LEVEL: [ // USD per month
-      1305,
-      1763,
-      2221,
-      2680,
-      3138,
-      3596,
-      4055,
-      4513,
+      1330,
+      1804,
+      2277,
+      2750,
+      3224,
+      3697,
+      4170,
+      4644,
     ],
-    FED_POVERTY_LEVEL_ADDL_PERSON: 459, // USD per month per person
+    FED_POVERTY_LEVEL_ADDL_PERSON: 474, // USD per month per person
     // https://stgenssa.sccgov.org/debs/program_handbooks/calfresh/assets/CalFresh/CEHouseholds/MCE.htm
     // "Modified Categorical Eligibility (MCE)"
     GROSS_INCOME_LIMIT_MCE_FACTOR: 2.0, // Times federal poverty limit
@@ -36,20 +36,20 @@ const cnst = {
   calworks: {
     // https://stgenssa.sccgov.org/debs/program_handbooks/charts/assets/1CalWorksRCAECATCVAP/NonExEmpAUStndsCht.htm
     // Section 1.2 "Non-Exempt (Employable) AU Standards Chart Region 1"
-    // Effective through 6/30/26
+    // Effective through 6/30/27
     MBSAC: [ // USD per month
-      930,
-      1526,
-      1892,
-      2244,
-      2561,
-      2880,
-      3166,
-      3445,
-      3738,
-      4056,
+      963,
+      1581,
+      1960,
+      2325,
+      2653,
+      2983,
+      3280,
+      3569,
+      3872,
+      4202,
     ],
-    MBSAC_ADDL_PERSON: 36, // USD per month per person
+    MBSAC_ADDL_PERSON: 37, // USD per month per person
     // https://stgenssa.sccgov.org/debs/program_handbooks/calworks/assets/14Property_Gen/Property_Limit.htm
     // "Property General - Property Limit"
     // Effective through 12/31/2026
@@ -72,50 +72,51 @@ const cnst = {
   },
   care: {
     // https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program
-    // Effective through 5/31/2026
+    // Effective through 5/31/2027
     ANNUAL_INCOME_LIMITS: [ // USD per year
-      42300,
-      42300,
-      53300,
-      64300,
-      75300,
-      86300,
-      97300,
-      108300,
+      43280,
+      43280,
+      54640,
+      66000,
+      77360,
+      88720,
+      100080,
+      111440,
     ],
-    ANNUAL_INCOME_LIMIT_ADDL_PERSON: 11000, // USD per year per person
+    ANNUAL_INCOME_LIMIT_ADDL_PERSON: 11360, // USD per year per person
   },
   clipper: {
     // https://www.clipperstartcard.com/s/
-    // Effective through 1/15/2026?
+    // Equivalent to 200% federal poverty level
+    // Effective through 1/15/2027
     ANNUAL_INCOME_LIMITS: [ // USD per year
-      31300,
-      42300,
-      53300,
-      64300,
-      75300,
-      86300,
-      97300,
-      108300,
+      31920,
+      43280,
+      54640,
+      66000,
+      77360,
+      88720,
+      100080,
+      111440,
     ],
-    ANNUAL_INCOME_LIMIT_ADDL_PERSON: 11000, // USD per year per person
+    ANNUAL_INCOME_LIMIT_ADDL_PERSON: 11360, // USD per year per person
     MIN_ELIGIBLE_AGE: 19, // Years
     MAX_ELIGIBLE_AGE: 64, // Years
   },
   fera: {
     // https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program
-    // Effective through 5/31/2026
+    // Effective through 5/31/2027
     ANNUAL_INCOME_LIMITS: [ // USD per year
-      52875,
-      52875,
-      66625,
-      80375,
-      94125,
-      107875,
-      121625,
-      135375,
+      54100,
+      54100,
+      68300,
+      82500,
+      96700,
+      110900,
+      125100,
+      139300,
     ],
-    ANNUAL_INCOME_LIMIT_ADDL_PERSON: 13750, // USD per year per person
+    ANNUAL_INCOME_LIMIT_ADDL_PERSON: 14200, // USD per year per person
   },
   ga: {
     // https://stgenssa.sccgov.org/debs/program_handbooks/charts/assets/4GA/NeedStnds.htm
@@ -144,16 +145,16 @@ const cnst = {
   },
   hps: {
     // https://preventhomelessness.org/#eligibility
-    // Effective through 4/1/26
+    // Effective through 4/1/27
     ANNUAL_INCOME_LIMITS: [ // USD per year
-      111700,
-      127650,
-      143600,
-      159550,
-      172350,
-      185100,
-      197850,
-      210650,
+      113700,
+      129950,
+      146200,
+      162400,
+      175400,
+      188400,
+      201400,
+      214400,
     ],
   },
   housingChoice: {
@@ -161,18 +162,18 @@ const cnst = {
     MIN_ELIGIBLE_AGE: 18,
     // https://www.ecfr.gov/current/title-24/subtitle-B/chapter-IX/part-982#p-982.201(b)(1)(i)
     // See "very low income" here:
-    // https://www.huduser.gov/portal/datasets/il/il2025/2025summary.odn?states=6.0&data=2025&inputname=METRO41940M41940*0608599999%2BSanta+Clara+County&stname=California&statefp=06&year=2025&selection_type=county
+    // https://www.huduser.gov/datasets/il/il2026/summary?reporttype=county&year=2026&counties=0608599999&states=6&q=Santa%20Clara%20County,%20CA
     // https://www.scchousingauthority.org/section-8/for-participants/for-new-applicants/applicant-portal/
-    // Effective through 4/1/26
+    // Effective through 4/1/27
     ANNUAL_INCOME_LIMITS: [ // USD per month
-      70350,
-      80400,
-      90450,
-      100450,
-      108500,
-      116550,
-      124600,
-      132600,
+      71950,
+      82200,
+      92500,
+      102750,
+      111000,
+      119200,
+      127450,
+      135650,
     ],
   },
   hudvash: {
@@ -197,14 +198,14 @@ const cnst = {
   },
   lifeline: {
     // https://www.cpuc.ca.gov/consumer-support/financial-assistance-savings-and-discounts/lifeline/california-lifeline-eligibility#qualify
-    // Effective through 5/31/26
+    // Effective through 5/31/27
     ANNUAL_INCOME_LIMITS: [ // USD per year
-      24200,
-      32600,
-      41100,
-      49600,
+      24600,
+      33300,
+      42100,
+      50800,
     ],
-    ANNUAL_INCOME_LIMIT_ADDL_PERSON: 8500, // USD per year per person
+    ANNUAL_INCOME_LIMIT_ADDL_PERSON: 8700, // USD per year per person
   },
   liheap: {
     // https://www.csd.ca.gov/Pages/LIHEAP-Income-Eligibility.aspx
@@ -238,9 +239,9 @@ const cnst = {
   },
   ssiCapi: {
     // https://www.ssa.gov/oact/cola/sga.html
-    // Effective through 12/31/26
-    SGA_NON_BLIND: 1690, // USD per month
-    SGA_BLIND: 2830, // USD per month
+    // Effective through 12/31/27
+    SGA_NON_BLIND: 1770, // USD per month
+    SGA_BLIND: 2950, // USD per month
     // https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2024/I-61-24.pdf?ver=2024-12-02-135401-467
     // https://www.ssa.gov/pubs/EN-05-11125.pdf
     // Note these max benefit amounts include the California state supplement.
@@ -279,32 +280,32 @@ const cnst = {
       ['1990-08-02', ''], // Gulf war, no end date yet.
     ],
     // https://www.va.gov/pension/veterans-pension-rates/
-    // Effective through 11/30/26
-    ANNUAL_NET_WORTH_LIMIT: 163699, // USD per year
+    // Effective through 11/30/27
+    ANNUAL_NET_WORTH_LIMIT: 169593, // USD per year
     // TODO (#394): Somehow handle higher income limits for housebound and
     // aid & attendance disabilities
-    // Effective through 11/30/26
+    // Effective through 11/30/27
     ANNUAL_INCOME_LIMITS: [ // USD per year
-      17441,
-      22839,
+      18069,
+      23662,
     ],
-    ANNUAL_INCOME_LIMIT_ADDL_DEPENDENT: 2984, // USD per year
-    MAX_DEPENDENT_ANNUAL_WAGES_EXCLUSION: 16100, // USD per year
+    ANNUAL_INCOME_LIMIT_ADDL_DEPENDENT: 3092, // USD per year
+    MAX_DEPENDENT_ANNUAL_WAGES_EXCLUSION: 16600, // USD per year
   },
   wic: {
     // https://www.cdph.ca.gov/Programs/CFH/DWICSN/CDPH%20Document%20Library/LocalAgencies/WPPM/980-1060WICIncomeGuidelinesTable.pdf
-    // Effective through 6/30/26
+    // Effective through 6/30/27
     MONTHLY_INCOME_LIMITS: [ // USD per month
-      2413,
-      3261,
-      4109,
-      4957,
-      5805,
-      6653,
-      7501,
-      8349,
+      2461,
+      3337,
+      4212,
+      5088,
+      5964,
+      6839,
+      7715,
+      8591,
     ],
-    MONTHLY_INCOME_LIMIT_ADDL_PERSON: 848, // USD per month per person
+    MONTHLY_INCOME_LIMIT_ADDL_PERSON: 876, // USD per month per person
     // https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246#p-246.2(Children)
     CHILD_EXIT_AGE: 5, // Birthday at which a child is ineligible.
   },
@@ -1444,6 +1445,13 @@ function customPageLinking(pageById) {
   };
 
   pageById['page-income-details-child-support'].next = function() {
+    if (document.getElementById('income-has-guaranteed').checked) {
+      return pageById['page-income-details-guaranteed'];
+    }
+    return pageById['page-income-details-guaranteed'].next();
+  };
+
+  pageById['page-income-details-guaranteed'].next = function() {
     if (document.getElementById('income-has-other').checked) {
       return pageById['page-income-details-other'];
     }
@@ -1548,6 +1556,7 @@ function totalUnearnedIncome(input, hhMemberIdx=null) {
     input.income.veterans,
     input.income.workersComp,
     input.income.childSupport,
+    input.income.guaranteed,
     input.income.retirement,
     input.income.other,
   ];
@@ -1587,6 +1596,14 @@ function complexImmigration(input,
   return (
     !input.citizen &&
     complexOptions.includes(input.immigrationStatus));
+}
+
+// Returns true if discharge status is other-than-honorable or bad conduct.
+// Used to determine complex discharge flag.
+function complexDischarge(input,
+  complexOptions=['oth', 'bad-conduct']) {
+  return (
+    complexOptions.includes(input.dischargeStatus));
 }
 
 // Computes the incremental change in HUD income limit for large family sizes.
@@ -1654,6 +1671,7 @@ const FlagCodes = {
   NEAR_INCOME_LIMIT: 'NEAR_INCOME_LIMIT',
   TOO_COMPLEX: 'TOO_COMPLEX',
   COMPLEX_IMMIGRATION: 'COMPLEX_IMMIGRATION',
+  COMPLEX_DISCHARGE: 'COMPLEX_DISCHARGE',
   COMPLEX_RETIREMENT_AGE: 'COMPLEX_RETIREMENT_AGE',
   MORE_INFO_NEEDED: 'MORE_INFO_NEEDED',
 };
@@ -1806,9 +1824,16 @@ function calfreshResult(input) {
   //
   const mceIncomeLimit = (cnst.calfresh.GROSS_INCOME_LIMIT_MCE_FACTOR *
     fedPovertyLevel.getLimit(input.householdSize));
+
+  // For CalFresh, GI payments entirely funded by the government are not
+  // exempt, however we can probably safely assume that all GI money is
+  // exempt to err on the side of eligiblity.
+  // https://stgenssa.sccgov.org/debs/program_handbooks/calfresh/assets/CalFresh/Income_Definitions_and_Exemptions/Exempt.htm?rhhlterm=guaranteed&rhsearch=guaranteed
+  // https://www.cdss.ca.gov/inforesources/guaranteed-income-pilot-program
   const nonExemptIncome = (grossIncome(input) -
     cnst.calfresh.SELF_EMPLOYED_EXEMPT_FRACTION *
-    categoryTotal(input.income.selfEmployed));
+    categoryTotal(input.income.selfEmployed) -
+    categoryTotal(input.income.guaranteed));
   const underIncomeLimit = le(nonExemptIncome, mceIncomeLimit);
 
   const program = new Program();
@@ -1866,11 +1891,15 @@ function calworksAdjustedIncome(input) {
 
   // TODO: remove the SSI income subtraction?
   // https://www.cdss.ca.gov/Portals/9/Additional-Resources/Forms-and-Brochures/2020/A-D/CW29.pdf?ver=2021-11-19-150846-840
+
+  // https://stgenssa.sccgov.org/debs/program_handbooks/calworks/assets/27Other_Exempt_Income/Other_Exempt_Income.htm
+  // "Guaranteed Income (GI) Payments"
   return (grossIncome(input) -
       Math.min(netEarned, maxEmploymentDisregard) -
       Math.min(childSupportTotal, maxChildSupportDisregard) -
       cnst.calworks.SELF_EMPLOYED_DISREGARD_FRAC *
-      categoryTotal(input.income.selfEmployed) - ssiIncomeTotal);
+      categoryTotal(input.income.selfEmployed) - ssiIncomeTotal -
+      categoryTotal(input.income.guaranteed));
 }
 
 function calworksResult(input) {
@@ -2012,6 +2041,8 @@ function careResult(input) {
     input.existingNslpHousehold,
     input.existingSchipMe,
     input.existingSchipHousehold,
+    input.existingBiaGaMe,
+    input.existingBiaGaHousehold,
     // TODO: Add Medi-Cal eligibility check here once supported.
     ssiResult(input).eligible,
     liheapResult(input).eligible,
@@ -2029,7 +2060,8 @@ function careResult(input) {
       `Have a gross income below ${usdLimit(incomeLimit)} per month`,
       underIncomeLimit),
     new EligCondition('Be receiving or eligible for SSI, LIHEAP, WIC, ' +
-        'CalWORKS, CalFresh, Medi-Cal, CFAP, NSLP or SCHIP',
+        'CalWORKS, CalFresh, Medi-Cal, CFAP, NSLP, SCHIP, or Bureau ' +
+        'of Indian Affairs GA',
     isCategoricallyEligible),
   ]);
 
@@ -2083,8 +2115,6 @@ function vaDisabilityResult(input) {
 
   const meetsDischargeReq = not(isOneOf(input.dischargeStatus, [
     'dishonorable',
-    'oth',
-    'bad-conduct',
   ]));
 
   const isServiceDisabled = and(
@@ -2102,12 +2132,14 @@ function vaDisabilityResult(input) {
       'duty training',
       meetsDutyReq));
   program.addCondition(
-    new EligCondition('Have a discharge status that is not dishonorable, ' +
-      'bad conduct, or other-than-honorable',
-    meetsDischargeReq));
+    new EligCondition('Have a discharge status that is not dishonorable.',
+      meetsDischargeReq));
 
   if (input.existingVaDisabilityMe) {
     program.markEnrolled();
+  }
+  if (program.evaluate() && complexDischarge(input)) {
+    program.addFlag(FlagCodes.COMPLEX_DISCHARGE);
   }
   return program.getResult();
 }
@@ -2276,6 +2308,8 @@ function lifelineResult(input) {
     input.existingCalworksHousehold,
     input.existingVaPensionMe,
     input.existingVaPensionHousehold,
+    input.existingBiaGaMe,
+    input.existingBiaGaHousehold,
     liheapResult(input).eligible,
     ssiResult(input).eligible,
     calfreshResult(input).eligible,
@@ -2289,8 +2323,8 @@ function lifelineResult(input) {
       `Have a gross income below ${usdLimit(incomeLimit)} per month`,
       underIncomeLimit),
     new EligCondition('Be receiving or eligible for SSI, LIHEAP, WIC, ' +
-        'CalWORKS, CalFresh, Medi-Cal, NSLP, Public Housing Assistance, or ' +
-        'VA Pension',
+        'CalWORKS, CalFresh, Medi-Cal, NSLP, Public Housing Assistance, ' +
+        'Bureau of Indian Affairs GA, or VA Pension',
     isProgramQualified),
   ]);
 
@@ -2567,8 +2601,6 @@ function vaPensionResult(input) {
 
   const meetsDischargeReq = not(isOneOf(input.dischargeStatus, [
     'dishonorable',
-    'oth',
-    'bad-conduct',
   ]));
 
   const meetsAgeReq = ge(input.age, cnst.vaPension.MIN_ELDERLY_AGE);
@@ -2589,10 +2621,15 @@ function vaPensionResult(input) {
     // complex legal distinctions and minutae.
     // Despite language to the contrary on the va.gov eligibility webpage,
     // it seems that pension is available *only* to wartime veterans.
+    // Note: language was added to the above webpage in Sep 2026 clarifying that
+    // active-duty training and inactive duty training might count.
     meetsServiceReq.push(
       and(
         isDuringWartime,
-        eq(duty.type, 'active-duty'),
+        or(
+          eq(duty.type, 'active-duty'),
+          eq(duty.type, 'active-training'),
+          eq(duty.type, 'inactive-training')),
         or(
           and(
             lt(duty.start,
@@ -2622,7 +2659,7 @@ function vaPensionResult(input) {
   program.addCondition(new EligCondition('Be a U.S. veteran', input.veteran));
   program.addCondition(
     new EligCondition(
-      'Have been discharged honorably or under honorable conditions',
+      'Have a discharge status that is not dishonorable',
       meetsDischargeReq));
   program.addCondition(new EligCondition(
     'Meet specific duty type and duration ' +
@@ -2643,6 +2680,9 @@ function vaPensionResult(input) {
   ]);
   if (input.existingVaPensionMe) {
     program.markEnrolled();
+  }
+  if (program.evaluate() && complexDischarge(input)) {
+    program.addFlag(FlagCodes.COMPLEX_DISCHARGE);
   }
   return program.getResult();
 }
@@ -3013,6 +3053,13 @@ function renderFlags(flags, listElem) {
     case FlagCodes.COMPLEX_IMMIGRATION:
       flagMsg = 'The immigrant eligibility rules for this program are ' +
         'complex, and not all immigrants are eligible.';
+      break;
+    case FlagCodes.COMPLEX_DISCHARGE:
+      flagMsg = 'Veterans with a bad conduct or other ' +
+        'than honorable discharge may qualify for VA benefits depending ' +
+        'on a determination made by VA. ' +
+        '<a href="https://www.benefits.va.gov/benefits/character_of_discharge.asp" ' +
+        'target="_blank" rel="noopener">Learn More</a>';
       break;
     case FlagCodes.COMPLEX_RETIREMENT_AGE:
       flagMsg = 'To be eligible for this program, you must be younger than ' +

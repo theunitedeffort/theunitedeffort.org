@@ -49,6 +49,10 @@ module.exports = function(eleventyConfig) {
     return await makeImage(image, 800, format);
   });
 
+  eleventyConfig.addFilter('replace_regex', (str, search, repl) => {
+    return str.replaceAll(new RegExp(search, 'g'), repl);
+  });
+
   // Markdown filter
   eleventyConfig.addFilter('markdownify', (str) => {
     str = str.replaceAll('http:///', '/');
@@ -67,9 +71,11 @@ module.exports = function(eleventyConfig) {
         str = str.replace(match[0], imageTag);
       }
     }
-    for (const match of str.matchAll(/{{video ([a-z0-9\-./]+) (\d*)}}/g)) {
+    const videoRegex = /{{video ([a-z0-9\-./]+) (\d*) ([a-z0-9\-./]+)}}/g;
+    for (const match of str.matchAll(videoRegex)) {
       const videoTag = (
-        `<video width="${match[2]}" src="${match[1]}" controls />`);
+        `<video width="${match[2]}" src="${match[1]}" ` +
+        `poster="${match[3]}" controls />`);
       str = str.replace(match[0], videoTag);
     }
     return str;

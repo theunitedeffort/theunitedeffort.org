@@ -9,7 +9,7 @@ publish = "dist"
 functions = "netlify/functions"
 
 [context.production]
-command = 'sed -i "s|INJECTED_PASSWORD|${PRE_RELEASE_CONTENT_PASSWORD}|g" prod-headers && mkdir dist && cp prod-headers dist/_headers && npm run build'
+command = 'sed -i "s|INJECTED_PASSWORD|${PRE_RELEASE_CONTENT_PASSWORD}|g" prod-headers && mkdir -p dist && cp prod-headers dist/_headers && npm run build'
 
 [[headers]]
 for = "/data/*"
@@ -134,4 +134,9 @@ status = 301
 [[redirects]]
 from = "/about/stories/from-homeless-to-hope/"
 to = "/about/stories/from-homeless-to-giving-hope/"
+status = 301
+
+[[redirects]]
+from = "/about/team/"
+to = "/about/"
 status = 301

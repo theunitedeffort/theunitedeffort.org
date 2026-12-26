@@ -351,6 +351,10 @@ pageClass: "page-benefits-eligibility"
             <label for="income-has-child-support">Child support and alimony</label>
           </li>
           <li>
+            <input id="income-has-guaranteed" type="checkbox">
+            <label for="income-has-guaranteed">Guaranteed Income <span class="subtitle">Including Universal Basic Income or Cash Transfer Program</span></label>
+          </li>
+          <li>
             <input id="income-has-other" type="checkbox">
             <label for="income-has-other">Other source of income not listed here <span class="subtitle">Including cash assistance, interest, and investment income</span></label>
           </li>
@@ -398,6 +402,10 @@ pageClass: "page-benefits-eligibility"
 
     {% eligPage "income-details-child-support" %}
       {% render "eligibility-income-details" desc: "child support and alimony", heading: "Payment", id: "child-support"  %}
+    {% endeligPage %}
+
+    {% eligPage "income-details-guaranteed" %}
+    {% render "eligibility-income-details" desc: "guaranteed income", heading: "Payment", id: "guaranteed"  %}
     {% endeligPage %}
 
     {% eligPage "income-details-other" %}
@@ -460,6 +468,7 @@ pageClass: "page-benefits-eligibility"
         va-pension: Veterans Pension or Survivors Pension
         vta-paratransit: VTA ACCESS Paratransit
         rtc-clipper: Regional Transit Connection (RTC) Clipper Card <span class="subtitle">For people with disabilities</span>
+        bia-ga: Bureau of Indian Affairs General Assistance <span class="subtitle">Part of the Financial Assistance and Social Services (FASS) programs</span>
      {%- endcapture %}
 
      {% checkboxTable "existing", columns, rows %}

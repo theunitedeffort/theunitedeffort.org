@@ -10,7 +10,7 @@ const strs = {
   },
   'navIncomeAssets': {
     'en': 'Income & Assets',
-    'es': 'Ingresos y activos',
+    'es': /Ingresos y (activos|patrimonio)/i,
   },
   'navExistingBenefits': {
     'en': 'Existing Benefits',
@@ -66,7 +66,7 @@ const strs = {
   },
   'fieldNoneDescribeMe': {
     'en': /none of these describe me/i,
-    'es': /ningun(o|a) de est(o|a)s me describe/i,
+    'es': /ningun(o|a) de est(o|a)s ((me describe)|(descripciones me define))/i,
   },
   'fieldHeadHousehold': {
     'en': 'head of your household',
@@ -74,7 +74,7 @@ const strs = {
   },
   'fieldGuideDog': {
     'en': 'use a guide, signal or service dog',
-    'es': 'Utiliza un perro guía, de señales o de servicio',
+    'es': /utiliza (usted )?un perro guía, de señal((es)|(ización)) o de servicio/i,
   },
   'fieldMilitaryDisability': {
     'en': 'related to your military service',
@@ -166,19 +166,19 @@ const strs = {
   },
   'payGasBill': {
     'en': 'pay a gas or electric bill',
-    'es': 'paga una factura de gas o electricidad',
+    'es': /paga una factura de gas o (de )?electricidad/i,
   },
   'cookingFacilities': {
     'en': /have cooking facilities/i,
-    'es': /tiene (usted)? instalaciones para cocinar/i,
+    'es': /(tiene (usted)? instalaciones para cocinar)|(Dispones de cocina)/i,
   },
   'wages': {
     'en': /wages/i,
-    'es': /salarios/i,
+    'es': /salarios?/i,
   },
   'selfEmployment': {
     'en': /self-employment/i,
-    'es': /ingresos (del trabajo )?por cuenta propia/i,
+    'es': /ingresos (procedentes )?(del trabajo )?por cuenta propia/i,
   },
   'disability': {
     'en': /disability/i,
@@ -204,17 +204,21 @@ const strs = {
     'en': /child support/i,
     'es': /manutención ((infantil)|(de los hijos))/i,
   },
+  'guaranteed': {
+    'en': /guaranteed income/i,
+    'es': /ingresos? garantizados?/i,
+  },
   'otherSource': {
     'en': /other source/i,
     'es': /otra fuente/i,
   },
   'noIncome': {
     'en': /no income/i,
-    'es': /no tiene ingresos/i,
+    'es': /no tiene (ningún tipo de )?ingresos?/i,
   },
   'firstMoneyAdd': {
     'en': /enter ((income)|(an asset))/i,
-    'es': /(ingrese los ingresos)|(introduzca un activo)/i,
+    'es': /(ingres(e|a))|(introduzca) ((los ingresos)|(un activo))/i,
   },
   'nextMoneyAdd': {
     'en': /add another ((entry)|(asset))/i,
@@ -226,19 +230,19 @@ const strs = {
   },
   'ssTaxes': {
     'en': 'paid Social Security taxes',
-    'es': 'pagado impuestos del Seguro Social',
+    'es': /pagado impuestos ((del seguro)|(de la seguridad)) social/i,
   },
   'noAssets': {
     'en': /no assets/i,
-    'es': /no tiene bienes/i,
+    'es': /no ((posee)|(tiene)) bienes/i,
   },
   'enterAsset': {
     'en': /enter an asset/i,
-    'es': /introduzca un activo/i,
+    'es': /((introduzca)|(ingres(a|e))) un activo/i,
   },
   'gaExistingMe': {
-    'en': /general assistance .* me/i,
-    'es': /asistencia general .* mí/i,
+    'en': /general assistance \(ga\) me/i,
+    'es': /asistencia general \(ag\).* mí/i,
   },
   'lifelineExistingHouse': {
     'en': /lifeline .* household/i,
@@ -466,6 +470,7 @@ function e2eTest(lang) {
     strs.veterans[lang],
     strs.workersComp[lang],
     strs.childSupport[lang],
+    strs.guaranteed[lang],
     strs.otherSource[lang],
   ];
   cy.wrap(incomeTypes).each((incomeType) => {
@@ -513,6 +518,10 @@ function e2eTest(lang) {
   incomeChecks();
   inputMoney(lang);
 
+  nextShouldBe('#page-income-details-guaranteed');
+  incomeChecks();
+  inputMoney(lang);
+
   nextShouldBe('#page-income-details-other');
   incomeChecks();
   inputMoney(lang);
@@ -527,6 +536,8 @@ function e2eTest(lang) {
   inputMoney(lang, true);
   cy.get('@page').findByLabelText(strs.noAssets[lang]).as('noAssets').click();
   cy.get('@page').should('include.text', '$0');
+  // Ensure the targeted button gets in the viewport so that it is translated.
+  cy.scrollTo('top', {duration: 500});
   cy.get('@page')
     .findAllByRole('button', {name: strs.enterAsset[lang]}).each(($el, idx, $list) => {
       cy.wrap($el).should('have.attr', 'aria-disabled');
@@ -573,6 +584,9 @@ function e2eTest(lang) {
 describe('Eligibility Assessment Tool', () => {
   beforeEach(() => {
     cy.visit('/benefits-eligibility/');
+    // Wait for the translation lib to load
+    cy.findByRole('link', {name: 'English'}).focus();
+    cy.window().should('have.property', '__GT');
   });
 
   const languages = ['en', 'es'];
