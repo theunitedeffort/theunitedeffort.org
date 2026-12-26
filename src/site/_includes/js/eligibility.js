@@ -280,17 +280,17 @@ const cnst = {
       ['1990-08-02', ''], // Gulf war, no end date yet.
     ],
     // https://www.va.gov/pension/veterans-pension-rates/
-    // Effective through 11/30/26
-    ANNUAL_NET_WORTH_LIMIT: 163699, // USD per year
+    // Effective through 11/30/27
+    ANNUAL_NET_WORTH_LIMIT: 169593, // USD per year
     // TODO (#394): Somehow handle higher income limits for housebound and
     // aid & attendance disabilities
-    // Effective through 11/30/26
+    // Effective through 11/30/27
     ANNUAL_INCOME_LIMITS: [ // USD per year
-      17441,
-      22839,
+      18069,
+      23662,
     ],
-    ANNUAL_INCOME_LIMIT_ADDL_DEPENDENT: 2984, // USD per year
-    MAX_DEPENDENT_ANNUAL_WAGES_EXCLUSION: 16100, // USD per year
+    ANNUAL_INCOME_LIMIT_ADDL_DEPENDENT: 3092, // USD per year
+    MAX_DEPENDENT_ANNUAL_WAGES_EXCLUSION: 16600, // USD per year
   },
   wic: {
     // https://www.cdph.ca.gov/Programs/CFH/DWICSN/CDPH%20Document%20Library/LocalAgencies/WPPM/980-1060WICIncomeGuidelinesTable.pdf
