@@ -52,9 +52,9 @@ const cnst = {
     MBSAC_ADDL_PERSON: 37, // USD per month per person
     // https://stgenssa.sccgov.org/debs/program_handbooks/calworks/assets/14Property_Gen/Property_Limit.htm
     // "Property General - Property Limit"
-    // Effective through 12/31/2026
-    BASE_RESOURCE_LIMIT: 12552, // USD
-    DISABLED_ELDERLY_RESOURCE_LIMIT: 18829, // USD
+    // Effective through 12/31/2027
+    BASE_RESOURCE_LIMIT: 13003, // USD
+    DISABLED_ELDERLY_RESOURCE_LIMIT: 19505, // USD
     MIN_ELDERLY_AGE: 60, // Years
     // https://stgenssa.sccgov.org/debs/program_handbooks/calworks/assets/33Financial_Eligibility/Applicant_GI_Test.htm
     // "Applicant Gross Income Test"
